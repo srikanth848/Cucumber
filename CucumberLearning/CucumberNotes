@@ -1,0 +1,181 @@
+What is Cucumber?
+ - Cucumber is a testing framework that supports Behavior Driven Development (BDD)
+ - It allows writing test cases in plain language (Gherkin) that can be understood by non-technical stake-holders
+ - It bridges the gap between technical and non-technical team members by promoting collaboration
+
+
+Differences between TDD and BDD:
+ - TDD (Test Driven Development) focuses on writing tests before code to ensure functionality
+ - BDD (Behavior Driven Development) focuses on the behavior of the application from the end-user perspective
+ - BDD uses natural language constructs to describe the behavior, making it more accessible to non-developers
+ 
+
+TDD Frameworks:
+ - TestNG/JUnit (Java)
+ - NUnit (.NET)
+ - pytest (Python)
+ 
+ BDD Frameworks:
+ - Cucumber (Java, Ruby, JavaScript)
+ - SpecFlow (.NET)
+ - Behave (Python)
+ - JBehave (Java)
+
+
+Cucumber mainly consists of
+1. Feature File
+2. Step Definition File
+3. Test Runner File
+
+
+Feature File:
+ - Plain text file with .feature extension
+ - Contains scenarios written in Gherkin language
+ - Keywords used:
+   Feature, Scenario, Given, When, Then, And, But, Background, Scenario Outline, Examples
+    - Feature: A high-level description of a functionality
+    - Scenario: A specific situation or test case
+    - Given: Describes the initial context or state
+    - When: Describes the action or event
+    - Then: Describes the expected outcome or result
+    - And/But: Used to add additional conditions or actions
+    - Background: Common steps for all scenarios in a feature
+    - Scenario Outline: Template for scenarios with multiple examples
+    - Examples: Data sets for Scenario Outline
+    
+- Example:
+  Feature: User Login
+      Scenario: Successful Login with Valid Credentials
+          Given User is on Login Page
+          When User enters valid username and password
+          Then User is redirected to the Dashboard
+          And A welcome message is displayed
+
+
+Step Definition File:
+    - Contains the code that maps to the steps in the feature file
+    - Written in programming languages like Java, Python, etc.
+    - Each step in the feature file corresponds to a method in the step definition file
+    
+- Example:
+  @Given("User is on Login Page")
+  public void user_is_on_login_page() {
+      // Code to navigate to login page
+  }
+      
+  @When("User enters valid username and password")
+  public void user_enters_valid_credentials() {
+      // Code to enter username and password
+  }
+      
+  @Then("User is redirected to the Dashboard")
+  public void user_is_redirected_to_dashboard() {
+      // Code to verify redirection to dashboard
+  }
+      
+  @And("A welcome message is displayed")
+  public void welcome_message_is_displayed() {
+      // Code to verify welcome message
+  }
+
+    
+Test Runner File:
+    - Used to execute the feature files
+    - Configured to specify the location of feature files and step definitions
+    
+- Example:
+  @RunWith(Cucumber.class)
+  @CucumberOptions(
+      features = "src/test/resources/features",
+      glue = "stepDefinitions"
+  )
+  public class TestRunner {
+  }
+  - This setup will run all feature files located in the specified directory using the step definitions provided.
+ 
+ 
+ Project Set-up:
+ - Install Cucumber plug-in
+ - add the cucumber dependencies in pom.xml
+   cucumber-java, cucumber-junit
+ 
+ Advantages of Cucumber:
+ - Enhances collaboration between technical and non-technical team members
+ - Improves communication and understanding of requirements
+ - Provides living documentation that is easy to read and maintain
+ - Supports multiple programming languages and platforms
+ - Facilitates automated testing of application behavior
+ 
+ Disadvantages of Cucumber:
+ - Initial setup can be time-consuming
+ - Requires discipline to maintain feature files and step definitions
+ - May lead to over-complication if not used judiciously
+ - Not suitable for all types of testing (e.g., low-level unit tests)
+ 
+ Best Practices:
+ - Keep feature files concise and focused on behavior
+ - Use meaningful names for scenarios and steps
+ - Regularly review and refactor step definitions
+ - Collaborate with stakeholders to ensure clarity and accuracy of requirements
+ - Integrate Cucumber tests into the CI/CD pipeline for continuous testing
+ 
+ - Feature Files: Contain Gherkin syntax to describe features and scenarios
+    - Step Definitions: Map Gherkin steps to code implementations
+    - Hooks: Setup and teardown methods that run before/after scenarios
+    - Runner Class: Configures and runs the Cucumber tests
+    - Configuration Files: Define settings for Cucumber execution (e.g., cucumber.properties)
+    
+    Cucumber Annotations:
+    - @Given: Maps to the "Given" step in Gherkin
+    - @When: Maps to the "When" step in Gherkin
+    - @Then: Maps to the "Then" step in Gherkin
+    - @Before: Runs before each scenario
+    - @After: Runs after each scenario
+    - @BeforeStep: Runs before each step
+    - @AfterStep: Runs after each step
+    
+    Cucumber Hooks:
+    - Used to perform setup and teardown actions
+    - @Before: Executes before each scenario
+    - @After: Executes after each scenario
+    - @BeforeStep: Executes before each step
+    - @AfterStep: Executes after each step
+    
+    Cucumber Tags:
+    - Used to categorize and filter scenarios
+    - Syntax: @tagName
+    - Can be used to run specific groups of tests
+    - Example: @smoke, @regression
+    
+    Cucumber Reports:
+    - Cucumber generates various reports to visualize test results
+    - Common formats: HTML, JSON, JUnit XML
+    - Plugins can be used to customize report generation
+    - Popular reporting tools: Cucumber Reports, Allure, ExtentReports
+    
+    Cucumber Integration with Other Tools:
+    - Maven/Gradle: Build tools for managing dependencies and running tests
+    - Jenkins: CI/CD tool for automating test execution
+    - Selenium: Web automation tool for UI testing
+    - Appium: Mobile automation tool for testing mobile applications
+    - RestAssured: Library for testing RESTful APIs
+    
+    Best Practices for Using Cucumber:
+    - Write clear and concise Gherkin scenarios
+    - Keep step definitions reusable and maintainable
+    - Use tags to organize and filter tests
+    - Regularly review and refactor feature files and step definitions
+    - Integrate Cucumber with CI/CD pipelines for automated testing
+    - Collaborate with stakeholders to ensure scenarios reflect real user behavior
+    
+    Common Challenges with Cucumber:
+    - Maintaining large feature files and step definitions
+    - Ensuring collaboration between technical and non-technical team members
+    - Managing test data and environment setup
+    - Balancing the level of detail in Gherkin scenarios
+    - Integrating with other testing tools and frameworks
+    
+    Resources for Learning Cucumber:
+    - Official Cucumber Documentation: https://cucumber.io/docs
+    - Cucumber GitHub Repository:
+    
